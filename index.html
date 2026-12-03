@@ -320,6 +320,40 @@
     .foot-grid p{max-width:none}
     .foot-col a{word-break:break-word}
   }</style>
+<style>
+/* VJS-NAV-WRAP-FIX: scoped to the site header only */
+@media (min-width: 901px) {
+  header.nav .nav-logo { flex-shrink: 0; }
+  header.nav .nav-logo img { max-width: none; }
+  header.nav .nav-inner { gap: 16px; }
+  header.nav .nav-links {
+    flex-wrap: nowrap;
+    gap: 22px;
+  }
+  header.nav .nav-links a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  header.nav .nav-links a.link {
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+  }
+}
+@media (min-width: 901px) and (max-width: 1239px) {
+  header.nav .wrap.nav-inner { padding-left: 24px; padding-right: 24px; }
+  header.nav .nav-inner { gap: 12px; }
+  header.nav .nav-links { gap: 12px; }
+  header.nav .nav-links a.link {
+    font-size: 0.8rem;
+    letter-spacing: 0.015em;
+  }
+  header.nav .nav-links a.btn {
+    padding: 10px 16px;
+  }
+  header.nav .nav-logo img { height: 64px; }
+  header.nav.scrolled .nav-logo img { height: 52px; }
+}
+</style>
 </head>
 <body>
 
