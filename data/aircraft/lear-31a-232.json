@@ -7,13 +7,13 @@
   "registration": "N68VP",
   "serial": "31A-232",
   "category": "Light Jet",
-  "total_time": "5,976.4 hrs",
-  "cycles": "4,531",
+  "total_time": "6,004.1 hrs",
+  "cycles": "4,550",
   "passengers": "8",
   "engines": "TFE731-2-3B",
   "price": "Price on request",
   "highlight": "Low time, fresh Phase A-D & 12-year, Engines enrolled on MSP Gold.",
-  "overview": "This 2001 Learjet 31A has 5,976.4 total hours and 4,531 cycles, with both Honeywell TFE731-2-3B engines on MSP Gold. It is fresh out of a Phase A-D and 12-year inspection completed December 2025 by Intercontinental Jet Services Corp.\n\nEquipped with Raisbeck ZR LITE, aft fuselage locker, winglets, and Dee Howard TR-4000 thrust reversers. The panel includes Universal UNS-1E FMS, 5-tube EFIS-50, dual Garmin GTX3000 transponders, GDL88 ADS-B Out, TCAS II, and RVSM. The eight-passenger cabin features grey leather with a mid-cabin club and aft 3-place divan, belted forward lavatory, and 110-volt outlets. Based in San Antonio, TX.",
+  "overview": "This 2001 Learjet 31A has 6,004.1 total hours and 4,550 cycles, with both Honeywell TFE731-2-3B engines on MSP Gold. It is fresh out of a Phase A-D and 12-year inspection completed December 2025 by Intercontinental Jet Services Corp.\n\nEquipped with Raisbeck ZR LITE, aft fuselage locker, winglets, and Dee Howard TR-4000 thrust reversers. The panel includes Universal UNS-1E FMS, 5-tube EFIS-50, dual Garmin GTX3000 transponders, GDL88 ADS-B Out, TCAS II, and RVSM. The eight-passenger cabin features grey leather with a mid-cabin club and aft 3-place divan, belted forward lavatory, and 110-volt outlets. Based in San Antonio, TX.",
   "photos": [
     "/uploads/sunset_cover_photo_web.webp",
     "/uploads/1a0a6151-hdr_web.webp",
@@ -23,7 +23,7 @@
     "/uploads/1a0a6064_web.webp"
   ],
   "spec_sheet": "/uploads/2001-learjet-31a-sn-232-spec-sheet.pdf",
-  "status_report": "/uploads/cams-report-n68vp-sept-26.pdf",
+  "status_report": "/uploads/cams-report-n68vp-dec-26.pdf",
   "due_list": "",
   "spec_groups": [
     {
@@ -31,11 +31,11 @@
       "rows": [
         {
           "label": "Total Time",
-          "value": "5,976.4 hrs"
+          "value": "6,004.1 hrs"
         },
         {
           "label": "Landings",
-          "value": "4,531"
+          "value": "4,550"
         }
       ]
     },
@@ -44,27 +44,27 @@
       "rows": [
         {
           "label": "Engine 1 - S/N P99591",
-          "value": "5,829.3"
+          "value": "5,855.7"
         },
         {
           "label": "Engine 1 - MPI Due In",
-          "value": "1,127.7 hrs"
+          "value": "1,101.3 hrs"
         },
         {
           "label": "Engine 1 - CZI Due In",
-          "value": "2,439.9 hrs"
+          "value": "2,413.5 hrs"
         },
         {
           "label": "Engine 2 - S/N P99590",
-          "value": "5,880.7"
+          "value": "5,902.1"
         },
         {
           "label": "Engine 2 - MPI Due In",
-          "value": "1,122.7 hrs"
+          "value": "1,101.3 hrs"
         },
         {
           "label": "Engine 2 - CZI Due In",
-          "value": "2,436.4 hrs"
+          "value": "2,415.0 hrs"
         }
       ]
     }
@@ -100,5 +100,5 @@
   ],
   "exterior": "Overall white with blue and yellow trim stripes",
   "interior": "Executive, 8 passenger\nGrey leather seats, mid-cabin club, aft 3-place divan\nCustom dark grey patterned carpeting\nHigh gloss woodwork with dual foldout tables\nBelted forward lavatory\n110-volt outlets",
-  "maintenance": "12-Year Inspection: c/w December 2025, Intercontinental Jet Services Corp\nFresh Phase A-D Inspection: c/w December 2025\nTimes as of September 9, 2026, tracked on CAMS."
+  "maintenance": "12-Year Inspection: c/w December 2025, Intercontinental Jet Services Corp\nFresh Phase A-D Inspection: c/w December 2025\nTimes as of December 3, 2026, tracked on CAMS."
 }
