@@ -55,6 +55,23 @@
       "order": 2
     },
     {
+      "id": "pilatus-pc12ng-1685",
+      "status": "Acquired",
+      "year": "2017",
+      "make_model": "Pilatus PC-12NG",
+      "registration": "",
+      "serial": "1685",
+      "category": "Turboprop",
+      "total_time": "",
+      "cycles": "",
+      "price": "Acquired",
+      "highlight": "",
+      "photos": [
+        "/uploads/pilatus-pc12ng-1685-acquired-v2.webp"
+      ],
+      "order": 2
+    },
+    {
       "id": "challenger-604",
       "status": "For Sale",
       "year": "1997",
