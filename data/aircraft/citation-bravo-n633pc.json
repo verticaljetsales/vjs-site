@@ -1,0 +1,96 @@
+{
+  "order": 6,
+  "status": "For Sale",
+  "year": "2004",
+  "make_model": "Cessna Citation Bravo",
+  "id": "citation-bravo-n633pc",
+  "registration": "N633PC",
+  "serial": "550B-1085",
+  "category": "Light Jet",
+  "total_time": "5,810.8 hrs",
+  "cycles": "4,402",
+  "passengers": "8",
+  "engines": "PW530A",
+  "price": "Price on request",
+  "highlight": "Engines on PowerAdvantage Plus, airframe on ProParts, Garmin GTN 750xi/650xi.",
+  "overview": "This 2004 Cessna Citation Bravo has 5,810.8 total hours and 4,402 landings as of December 9, 2026. Both Pratt & Whitney Canada PW530A engines are enrolled on PowerAdvantage Plus and the airframe is enrolled on ProParts. The aircraft has U.S. provenance since new and Cessna/Textron Aviation maintenance since new. Delivered with a fresh Phase 1-4 inspection.\n\nThe Honeywell Primus 1000 flight deck includes Garmin GTN 750xi and GTN 650xi with the JetTech LPV STC, Garmin GDR66 CPDLC, ADS-B In/Out, a Garmin GI-275 standby HSI with synthetic vision, Honeywell MK VIII EGPWS, and BendixKing TCAS I. The eight passenger executive interior is finished in Tan Townsend leather with a center four place club, dual executive writing tables, a forward refreshment center, and a fully enclosed belted lavatory. The exterior is Matterhorn White over Deep Navy Blue with a Red accent stripe. Based in Lubbock, TX.",
+  "photos": [
+    "/uploads/citation-bravo-n633pc-1-exterior-full.webp",
+    "/uploads/citation-bravo-n633pc-2-cockpit.webp",
+    "/uploads/citation-bravo-n633pc-3-cabin.webp",
+    "/uploads/citation-bravo-n633pc-4-cabin.webp",
+    "/uploads/citation-bravo-n633pc-5-cabin.webp",
+    "/uploads/citation-bravo-n633pc-6-cabin.webp",
+    "/uploads/citation-bravo-n633pc-7-cabin.webp"
+  ],
+  "spec_sheet": "/uploads/2004-cessna-citation-bravo-sn-550b-1085-spec-sheet.pdf",
+  "status_report": "/uploads/n633pc-status-report-12.09.26.pdf",
+  "due_list": "",
+  "spec_groups": [
+    {
+      "group": "Airframe",
+      "rows": [
+        {
+          "label": "Total Time",
+          "value": "5,810.8 hrs"
+        },
+        {
+          "label": "Landings",
+          "value": "4,402"
+        }
+      ]
+    },
+    {
+      "group": "Engines - Pratt & Whitney Canada PW530A",
+      "rows": [
+        {
+          "label": "Engine 1 - SN PCE-DA0566 - TTSN",
+          "value": "5,775.3"
+        },
+        {
+          "label": "Engine 1 - Cycles Since New",
+          "value": "4,366"
+        },
+        {
+          "label": "Engine 2 - SN PCE-DA0583 - TTSN",
+          "value": "5,584.5"
+        },
+        {
+          "label": "Engine 2 - Cycles Since New",
+          "value": "4,206"
+        }
+      ]
+    }
+  ],
+  "avionics": [
+    "Honeywell Primus 1000",
+    "Honeywell DU-870 3-Tube",
+    "Garmin GTN-750xi GPS/NAV/COMM/WAAS/LPV",
+    "Garmin GTN-650xi GPS/NAV/COMM",
+    "Garmin GDR66 CPDLC",
+    "Shadin F/ADC-2000 Fuel/Air Data Computer",
+    "Dual Collins IND-42C DME Receivers",
+    "Honeywell RT-300 Radio Altimeter",
+    "Honeywell WU-660 Weather Radar",
+    "Garmin GDL-69A SXM Satellite Weather Receiver",
+    "Garmin GTX345/335R w/ ADS-B In/Out",
+    "Honeywell MK VIII EGPWS",
+    "BendixKing TPU-66A TCAS-I",
+    "Dual Honeywell AZ-850 Air Data Computers",
+    "Artex C406-2 ELT",
+    "Garmin Flight Stream 510",
+    "Garmin GI-275 Standby HSI w/ Synthetic Vision"
+  ],
+  "features": [
+    "Dual Executive Writing Tables",
+    "Four 110VAC Cabin Power Outlets",
+    "B&D 1500 Cabin Information Display",
+    "Enclosed Belted Lavatory with Dual Partition Doors",
+    "Medeco Door Locks"
+  ],
+  "exterior": "Matterhorn White upper fuselage with Deep Navy Blue lower fuselage with Red accent stripe.",
+  "interior": "Eight Passenger Executive Interior\nSingle aft facing seat opposite the entry door, followed by a center four place club, two aft forward facing seats, and a belted lavatory.\nSeating completed in Tan Townsend Leather, Aura sidewalls, woven texture lower sidewalls, and Port-tone carpeting.\nForward refreshment center with gloss cabinetry, glass storage, an ice chest drawer, hot liquid containers, and a Corian countertop.\nDual executive writing tables, four 110VAC outlets, and a fully enclosed lavatory.",
+  "maintenance": "Delivered with a fresh Phase 1-4 inspection\nPhase 5 (1200 hr / 36 mo): Last C/W Nov 07, 2024; Next Due Nov 30, 2027 or 6,748.0 Hours\nEngines enrolled on PowerAdvantage Plus. Airframe enrolled on ProParts.\nTimes as of December 9, 2026, tracked on CESCOM.",
+  "hero_shade": true,
+  "hero_position": "center 25%"
+}

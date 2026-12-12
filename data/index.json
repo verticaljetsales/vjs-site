@@ -1,6 +1,23 @@
 {
   "aircraft": [
     {
+      "id": "falcon-7x-002",
+      "status": "Acquired",
+      "year": "2008",
+      "make_model": "Falcon 7X",
+      "registration": "",
+      "serial": "002",
+      "category": "Large Cabin",
+      "total_time": "",
+      "cycles": "",
+      "price": "Acquired",
+      "highlight": "",
+      "photos": [
+        "/uploads/falcon-7x-acquired.webp"
+      ],
+      "order": 1
+    },
+    {
       "id": "n61gb-beechjet-400a",
       "status": "For Sale",
       "year": "2002",
@@ -21,8 +38,48 @@
       "order": 1
     },
     {
-      "id": "global-express-xrs-9175",
+      "id": "pilatus-pc12ng-1337",
+      "status": "Acquired",
+      "year": "2012",
+      "make_model": "Pilatus PC-12NG",
+      "registration": "",
+      "serial": "1337",
+      "category": "Turboprop",
+      "total_time": "",
+      "cycles": "",
+      "price": "Acquired",
+      "highlight": "",
+      "photos": [
+        "/uploads/pilatus-pc12ng-1337-acquired.webp"
+      ],
+      "order": 2
+    },
+    {
+      "id": "challenger-604",
       "status": "For Sale",
+      "year": "1997",
+      "make_model": "Challenger 604",
+      "registration": "N530BD",
+      "serial": "5352",
+      "category": "Large Cabin",
+      "total_time": "8,695.1 hrs",
+      "cycles": "4,002",
+      "price": "Price on request",
+      "highlight": "Fresh 48-Month by Duncan, GE OnPoint, & MSP.",
+      "photos": [
+        "/uploads/02dc2e06-c099-4bd2-a031-83859fe8642c.webp",
+        "/uploads/Cockpit - 810.jpg",
+        "/uploads/Interior - 874.jpg",
+        "/uploads/Interior - 827.jpg",
+        "/uploads/Interior - 834.jpg",
+        "/uploads/Interior - 863.jpg",
+        "/uploads/a2387264-7c67-48cb-8c05-da01ed006213.webp"
+      ],
+      "order": 3
+    },
+    {
+      "id": "global-express-xrs-9175",
+      "status": "Sold",
       "year": "2005",
       "make_model": "Global Express XRS",
       "registration": "N117TP",
@@ -41,29 +98,6 @@
         "/uploads/Interior - 812.jpg",
         "/uploads/Exterior - 599.jpg"
       ],
-      "order": 2
-    },
-    {
-      "id": "challenger-604",
-      "status": "For Sale",
-      "year": "1997",
-      "make_model": "Challenger 604",
-      "registration": "N530BD",
-      "serial": "5352",
-      "category": "Large Cabin",
-      "total_time": "8,695.1 hrs",
-      "cycles": "4,002",
-      "price": "Price on request",
-      "highlight": "Fresh 48-Month by Duncan, GE OnPoint, & MSP.",
-      "photos": [
-        "/uploads/Exterior - 944.jpg",
-        "/uploads/Cockpit - 810.jpg",
-        "/uploads/Interior - 874.jpg",
-        "/uploads/Interior - 827.jpg",
-        "/uploads/Interior - 834.jpg",
-        "/uploads/Interior - 863.jpg",
-        "/uploads/Exterior - 959.jpg"
-      ],
       "order": 3
     },
     {
@@ -74,8 +108,8 @@
       "registration": "N68VP",
       "serial": "31A-232",
       "category": "Light Jet",
-      "total_time": "5,923 hrs",
-      "cycles": "4,497",
+      "total_time": "6,004.1 hrs",
+      "cycles": "4,550",
       "price": "Price on request",
       "highlight": "Low time, fresh Phase A-D & 12-year, Engines enrolled on MSP Gold.",
       "photos": [
@@ -85,29 +119,6 @@
         "/uploads/1a0a6271_web.webp",
         "/uploads/1a0a6126-hdr_web.webp",
         "/uploads/1a0a6064_web.webp"
-      ],
-      "order": 4
-    },
-    {
-      "id": "premier-ia-rb-137",
-      "status": "For Sale",
-      "year": "2005",
-      "make_model": "Premier IA",
-      "registration": "N707KP",
-      "serial": "RB-137",
-      "category": "Light Jet",
-      "total_time": "2,835",
-      "cycles": "2,412",
-      "price": "Price on request",
-      "highlight": "Low time, Pro Line 21 with IFIS, TAP Blue engines, fresh Check 3.",
-      "photos": [
-        "/uploads/N707KP - Image 2.png",
-        "/uploads/5BE9897C-2912-4315-8CD5-613E33ED0F73.jpeg",
-        "/uploads/00DA91C9-17F5-4DBC-B393-3C4EF9176DAB.png",
-        "/uploads/2AD0FF56-3BEA-47F6-9D1F-2FA01588935C.png",
-        "/uploads/3BB5112B-5D93-4AEB-B799-DFCF7B63389C.jpeg",
-        "/uploads/84533C6C-712C-4A89-8688-3E27C8ABE836.jpeg",
-        "/uploads/IMG_0052.jpeg"
       ],
       "order": 4
     },
@@ -127,6 +138,52 @@
         "/uploads/twilight-5315.webp"
       ],
       "order": 5
+    },
+    {
+      "id": "pilatus-pc12-45-675",
+      "status": "For Sale",
+      "year": "2005",
+      "make_model": "Pilatus PC-12/45",
+      "registration": "N675CF",
+      "serial": "675",
+      "category": "Turboprop",
+      "total_time": "7,370.6 hrs",
+      "cycles": "5,044",
+      "price": "Price on request",
+      "highlight": "2018 paint & interior, fresh annual, MT 5-blade composite prop 68.6 hrs since overhaul.",
+      "photos": [
+        "/uploads/pilatus-pc12-45-675-1-exterior.webp",
+        "/uploads/pilatus-pc12-45-675-2-exterior.webp",
+        "/uploads/pilatus-pc12-45-675-3-cockpit.webp",
+        "/uploads/pilatus-pc12-45-675-4-cabin.webp",
+        "/uploads/pilatus-pc12-45-675-5-cabin.webp",
+        "/uploads/pilatus-pc12-45-675-6-cabin.webp",
+        "/uploads/pilatus-pc12-45-675-7-cabin.webp"
+      ],
+      "order": 5
+    },
+    {
+      "id": "citation-bravo-n633pc",
+      "status": "For Sale",
+      "year": "2004",
+      "make_model": "Cessna Citation Bravo",
+      "registration": "N633PC",
+      "serial": "550B-1085",
+      "category": "Light Jet",
+      "total_time": "5,810.8 hrs",
+      "cycles": "4,402",
+      "price": "Price on request",
+      "highlight": "Engines on PowerAdvantage Plus, airframe on ProParts, Garmin GTN 750xi/650xi.",
+      "photos": [
+        "/uploads/citation-bravo-n633pc-1-exterior-full.webp",
+        "/uploads/citation-bravo-n633pc-2-cockpit.webp",
+        "/uploads/citation-bravo-n633pc-3-cabin.webp",
+        "/uploads/citation-bravo-n633pc-4-cabin.webp",
+        "/uploads/citation-bravo-n633pc-5-cabin.webp",
+        "/uploads/citation-bravo-n633pc-6-cabin.webp",
+        "/uploads/citation-bravo-n633pc-7-cabin.webp"
+      ],
+      "order": 6
     },
     {
       "id": "global-6000-9487",
@@ -200,7 +257,7 @@
       "id": "nextant-400xti-rk-391",
       "status": "Sold",
       "year": "2015",
-      "make_model": "Netant 400XTi",
+      "make_model": "Nextant 400XTi",
       "registration": "",
       "serial": "RK-391",
       "category": "Light Jet",
