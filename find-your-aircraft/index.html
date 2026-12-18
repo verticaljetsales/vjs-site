@@ -123,6 +123,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .summary b{color:var(--ink);font-weight:600}
 .note{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0 0}
 .err{color:var(--warn);font-size:14px;margin-top:6px}
+.lead .err{color:#E6BE6B}
 
 .list{display:grid;gap:12px;margin-top:18px}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
@@ -207,6 +208,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .lead .row{display:grid;gap:12px;grid-template-columns:1fr}
 @media (min-width:560px){.lead .row{grid-template-columns:1fr 1fr}}
 .lead .f{margin-bottom:12px}
+.lead .recaptcha{margin:2px 0 14px;max-width:100%}
+.lead .recaptcha:has(iframe){padding:10px;background:#fff;border-radius:10px;width:max-content;max-width:100%;overflow:auto}
+@media (max-width:520px){.lead .recaptcha:has(iframe){zoom:.88}}
+@media (max-width:400px){.lead .recaptcha:has(iframe){zoom:.78}}
+@media (max-width:340px){.lead .recaptcha:has(iframe){zoom:.64}}
+.lead .g-recaptcha-response{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;resize:none;overflow:hidden}
 .btn{display:block;width:100%;margin-top:6px;background:var(--leather);color:var(--cloud);border:0;border-radius:4px;padding:15px;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.3;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 18px rgba(196,147,91,.35);white-space:normal}
 .btn:hover{background:var(--leather-hi)}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -345,10 +352,10 @@ footer p{margin:0 0 6px;max-width:80ch}
         <div id="compareBody"></div>
       </section>
 
-      <form class="lead" id="leadForm" name="find-your-aircraft" method="POST" action="/find-your-aircraft/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form class="lead" id="leadForm" name="find-your-aircraft" method="POST" action="/find-your-aircraft/" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" novalidate>
         <input type="hidden" name="form-name" value="find-your-aircraft">
         <p hidden>
-          <label>Don’t fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          <label>Don’t fill this out if you're human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
         </p>
         <h2>Request a Market Intelligence Report</h2>
         <p>Request a Market Intelligence Report for the aircraft models you’re considering, including market availability, asking-price trends and recent sales activity.</p>
@@ -367,6 +374,9 @@ footer p{margin:0 0 6px;max-width:80ch}
           <select id="lt" name="timeline"><option>Within 3 months</option><option>3 to 12 months</option><option>Just researching</option><option>I own one and may sell</option></select></div>
         <div class="f"><label for="messageField">Mission details</label>
           <textarea id="messageField" name="message" readonly aria-readonly="true"></textarea></div>
+        <div class="recaptcha" id="leadRecaptcha">
+          <div data-netlify-recaptcha="true"></div>
+        </div>
         <div class="err" id="leadErr" role="alert" hidden></div>
         <button class="btn" type="submit">Request a Market Intelligence Report</button>
         <p class="small">Prefer to talk? Call Vertical Jet Sales at 210-865-2475.</p>
@@ -1222,6 +1232,23 @@ function updateChosen(){
 document.getElementById("lt").addEventListener("change", updateChosen);
 document.getElementById("printCompare").onclick = function(){ window.print(); };
 
+function recaptchaToken(form){
+  var token = "";
+  if (window.grecaptcha && typeof window.grecaptcha.getResponse === "function"){
+    try { token = window.grecaptcha.getResponse() || ""; } catch (ignore) { token = ""; }
+  }
+  if (!token){
+    var field = form.querySelector('[name="g-recaptcha-response"]');
+    if (field && field.value) token = String(field.value).trim();
+  }
+  return token;
+}
+function recaptchaReady(form){
+  if (window.grecaptcha && typeof window.grecaptcha.getResponse === "function") return true;
+  var slot = form.querySelector("[data-netlify-recaptcha]");
+  return !!(slot && slot.querySelector("iframe"));
+}
+
 document.getElementById("leadForm").addEventListener("submit", function(e){
   e.preventDefault();
   var form = this;
@@ -1253,21 +1280,42 @@ document.getElementById("leadForm").addEventListener("submit", function(e){
     form.innerHTML = '<h2>Thanks, ' + esc(first) + '.</h2><p class="thanks">We received your request. If it’s urgent, call 210-865-2475.</p>';
     return;
   }
+  var token = recaptchaToken(form);
+  if (!token){
+    err.hidden = false;
+    err.textContent = recaptchaReady(form)
+      ? "Complete the “I’m not a robot” check before sending your request."
+      : "The “I’m not a robot” check hasn’t loaded. Refresh the page and try again, or call Vertical Jet Sales at 210-865-2475.";
+    var slot = document.getElementById("leadRecaptcha");
+    if (slot && slot.scrollIntoView) slot.scrollIntoView({block:"nearest"});
+    return;
+  }
   err.hidden = true;
   document.getElementById("messageField").value = missionNote();
   var names = Object.keys(state.picked);
   var btn = form.querySelector("button[type=submit]");
   btn.disabled = true; btn.textContent = "Sending…";
+  var params = new URLSearchParams(new FormData(form));
+  if (!params.get("form-name")) params.set("form-name", "find-your-aircraft");
+  if (!params.has("bot-field")) params.append("bot-field", "");
+  params.set("g-recaptcha-response", token);
   fetch("/", {
     method:"POST",
     headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:new URLSearchParams(new FormData(form)).toString()
+    body:params.toString()
   }).then(function(r){
-    if (!r.ok) throw new Error("HTTP " + r.status);
+    // A failed Netlify reCAPTCHA comes back as a redirect to this page. Following it still looks like HTTP 200.
+    if (!r.ok || r.redirected) throw new Error(r.redirected || r.status === 422 ? "recaptcha" : "http");
     form.innerHTML = '<h2>Thanks, ' + esc(first) + '.</h2><p class="thanks">We received your request for a Market Intelligence Report on ' + esc(names.join(", ")) + '. A VJS broker will follow up. The comparison on this page is a planning estimate, not that report. If it’s urgent, call 210-865-2475.</p>';
-  }).catch(function(){
+  }).catch(function(e){
+    if (window.grecaptcha && typeof window.grecaptcha.reset === "function"){
+      try { window.grecaptcha.reset(); } catch (ignore) {}
+    }
     btn.disabled = false; btn.textContent = "Request a Market Intelligence Report";
-    err.hidden = false; err.textContent = "Your request didn’t go through. Try again, or call Vertical Jet Sales at 210-865-2475.";
+    err.hidden = false;
+    err.textContent = (e && e.message === "recaptcha")
+      ? "The verification check didn’t go through. Complete the “I’m not a robot” check and try again, or call Vertical Jet Sales at 210-865-2475."
+      : "Your request didn’t go through. Try again, or call Vertical Jet Sales at 210-865-2475.";
   });
 });
 render();
