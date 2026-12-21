@@ -1,6 +1,23 @@
 {
   "aircraft": [
     {
+      "id": "challenger-604",
+      "status": "Sold",
+      "year": "1997",
+      "make_model": "Challenger 604",
+      "registration": "",
+      "serial": "5352",
+      "category": "Large Cabin",
+      "total_time": "",
+      "cycles": "",
+      "price": "Sold",
+      "highlight": "",
+      "photos": [
+        "/uploads/02dc2e06-c099-4bd2-a031-83859fe8642c.webp"
+      ],
+      "order": -1
+    },
+    {
       "id": "falcon-7x-002",
       "status": "Acquired",
       "year": "2008",
@@ -70,29 +87,6 @@
         "/uploads/pilatus-pc12ng-1685-acquired-v2.webp"
       ],
       "order": 2
-    },
-    {
-      "id": "challenger-604",
-      "status": "For Sale",
-      "year": "1997",
-      "make_model": "Challenger 604",
-      "registration": "N530BD",
-      "serial": "5352",
-      "category": "Large Cabin",
-      "total_time": "8,695.1 hrs",
-      "cycles": "4,002",
-      "price": "Price on request",
-      "highlight": "Fresh 48-Month by Duncan, GE OnPoint, & MSP.",
-      "photos": [
-        "/uploads/02dc2e06-c099-4bd2-a031-83859fe8642c.webp",
-        "/uploads/Cockpit - 810.jpg",
-        "/uploads/Interior - 874.jpg",
-        "/uploads/Interior - 827.jpg",
-        "/uploads/Interior - 834.jpg",
-        "/uploads/Interior - 863.jpg",
-        "/uploads/a2387264-7c67-48cb-8c05-da01ed006213.webp"
-      ],
-      "order": 3
     },
     {
       "id": "global-express-xrs-9175",
@@ -167,7 +161,7 @@
       "total_time": "7,370.6 hrs",
       "cycles": "5,044",
       "price": "Price on request",
-      "highlight": "2018 paint & interior, fresh annual, MT 5-blade composite prop 68.6 hrs since overhaul.",
+      "highlight": "Fresh hot section at delivery, 2018 paint & interior, fresh annual, MT 5-blade composite prop 68.6 hrs since overhaul.",
       "photos": [
         "/uploads/pilatus-pc12-45-675-1-exterior.webp",
         "/uploads/pilatus-pc12-45-675-2-exterior.webp",
