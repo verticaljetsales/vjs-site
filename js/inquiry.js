@@ -108,7 +108,7 @@
     var source = options.source || sourceValue();
     function selected(value){ return need === value ? " selected" : ""; }
     return (
-      '<form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">' +
+      '<form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>' +
         '<input type="hidden" name="form-name" value="inquiry">' +
         '<input type="hidden" name="source" value="' + escapeAttr(source) + '">' +
         '<p class="inquiry-hp"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +

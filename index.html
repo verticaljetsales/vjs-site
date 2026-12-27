@@ -280,7 +280,7 @@
     .nav-links.open{opacity:1;pointer-events:auto}
     .nav-links a.link{font-size:1.5rem;opacity:1}
     .nav-links a.btn-gold{margin-top:6px;padding:15px 34px}
-    .hero-media:after{background:linear-gradient(180deg,rgba(7,15,23,.86) 0%,rgba(7,15,23,.78) 22%,rgba(7,15,23,.70) 40%,rgba(7,15,23,.78) 68%,rgba(7,15,23,.97) 100%)}
+    .hero-media:after{z-index:2;background:linear-gradient(180deg,rgba(7,15,23,.88) 0%,rgba(7,15,23,.80) 22%,rgba(7,15,23,.72) 40%,rgba(7,15,23,.80) 68%,rgba(7,15,23,.97) 100%)}
     .hero h1{font-size:2.15rem;line-height:1.13;color:#F4F0E6;text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.88),0 0 28px rgba(7,15,23,.75)}
     .hero-inner .eyebrow{text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.85)}
     .scrollcue{display:none}
@@ -569,7 +569,7 @@
       <p class="reveal" data-rev>Buying, selling, or weighing your options? Tell us what you're working on, and we'll bring the market to the conversation.</p>
       <p class="inquiry-email">Prefer to email? <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a></p>
     </div>
-    <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="inquiry">
       <input type="hidden" name="source" value="/">
       <p class="inquiry-hp"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
