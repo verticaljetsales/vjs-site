@@ -417,6 +417,7 @@
   header.nav.scrolled .nav-logo img { height: 52px; }
 }
 </style>
+<link rel="stylesheet" href="/css/inquiry.css">
 </head><body>
 <header class="nav scrolled" id="nav">
   <div class="wrap nav-inner">
@@ -434,6 +435,23 @@
   </div>
 </header>
 <div id="app"></div>
+<form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="inquiry">
+  <input type="hidden" name="source" value="/aircraft.html">
+  <input type="text" name="bot-field">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="tel" name="phone">
+  <select name="need">
+    <option value="Buying">Buying</option>
+    <option value="Selling">Selling</option>
+    <option value="Market report">Market report</option>
+    <option value="Other">Other</option>
+  </select>
+  <input type="text" name="aircraft">
+  <textarea name="message"></textarea>
+</form>
+<script src="/js/inquiry.js"></script>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -509,7 +527,7 @@ fetch('/data/aircraft/'+encId+'.json').then(r=>{if(!r.ok)throw new Error('nf');r
         ${a.serial?`<div class="drow"><span class="k">Serial Number</span><span class="v">${esc(a.serial)}</span></div>`:''}
         ${a.total_time?`<div class="drow"><span class="k">Total Time</span><span class="v">${esc(a.total_time)}</span></div>`:''}
         ${a.category?`<div class="drow"><span class="k">Category</span><span class="v">${esc(a.category)}</span></div>`:''}
-        <a class="btn btn-gold" href="mailto:sales@verticaljetsales.com?subject=Inquiry: ${encodeURIComponent(name)}">Request pricing</a>
+        <a class="btn btn-gold" href="#inquire">Request pricing</a>
         ${docs?'<a class="btn btn-ghost" href="#documents">View documents</a>':''}
       </aside>
     </div>
@@ -524,14 +542,26 @@ fetch('/data/aircraft/'+encId+'.json').then(r=>{if(!r.ok)throw new Error('nf');r
       ${proseBlock('Maintenance',a.maintenance)}
     </div>
   </section>
-  <section class="closing" id="inquire" style="min-height:60vh">
+  <section class="closing has-inquiry" id="inquire">
     <div class="closing-media">${hero?`<img src="${hero}" alt="">`:''}</div>
-    <div class="wrap closing-inner"><div class="eyebrow">Aircraft Inquiry</div>
-      <h2>Interested in this aircraft?</h2>
-      <p>Request the full specification, maintenance status, and pricing. We'll follow up personally, discreetly, and with the complete picture.</p>
-      <div class="cta-row"><a class="btn btn-gold" href="mailto:sales@verticaljetsales.com?subject=Inquiry: ${encodeURIComponent(name)}">Contact our team</a>
-      <a class="btn btn-ghost" href="tel:2108652475">(210) 865-2475</a></div></div>
+    <div class="wrap closing-inner">
+      <div class="closing-copy">
+        <div class="eyebrow">Aircraft Inquiry</div>
+        <h2>Interested in this aircraft?</h2>
+        <p>Request the full specification, maintenance status, and pricing. We'll follow up personally, discreetly, and with the complete picture.</p>
+        <p class="inquiry-email">Prefer to email? <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a></p>
+        <div class="cta-row" style="margin-top:22px"><a class="btn btn-ghost" href="tel:2108652475">(210) 865-2475</a></div>
+      </div>
+      <div id="inquiryMount"></div>
+    </div>
   </section>`;
+
+  const aircraftLabel=[name,a.registration].filter(Boolean).join(', ');
+  if(window.VJSInquiry) window.VJSInquiry.mountListingForm(aircraftLabel);
+  if(location.hash==='#inquire'){
+    const inquire=document.getElementById('inquire');
+    if(inquire) inquire.scrollIntoView();
+  }
 
   if(photos.length){
     const img=document.getElementById('carImg'),now=document.getElementById('cnow');

@@ -280,8 +280,9 @@
     .nav-links.open{opacity:1;pointer-events:auto}
     .nav-links a.link{font-size:1.5rem;opacity:1}
     .nav-links a.btn-gold{margin-top:6px;padding:15px 34px}
-    .hero-media:after{background:linear-gradient(180deg,rgba(7,15,23,.74) 0%,rgba(7,15,23,.58) 34%,rgba(7,15,23,.66) 60%,rgba(7,15,23,.97) 100%)}
-    .hero h1{font-size:2.15rem;line-height:1.13}
+    .hero-media:after{background:linear-gradient(180deg,rgba(7,15,23,.86) 0%,rgba(7,15,23,.78) 22%,rgba(7,15,23,.70) 40%,rgba(7,15,23,.78) 68%,rgba(7,15,23,.97) 100%)}
+    .hero h1{font-size:2.15rem;line-height:1.13;color:#F4F0E6;text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.88),0 0 28px rgba(7,15,23,.75)}
+    .hero-inner .eyebrow{text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.85)}
     .scrollcue{display:none}
     .thesis-grid,.mint-grid{grid-template-columns:1fr;gap:36px}
     .pillars-grid,.steps{grid-template-columns:1fr}
@@ -354,6 +355,7 @@
   header.nav.scrolled .nav-logo img { height: 52px; }
 }
 </style>
+<link rel="stylesheet" href="/css/inquiry.css">
 </head>
 <body>
 
@@ -558,13 +560,38 @@
 </section>
 
 <!-- CLOSING -->
-<section class="closing" id="contact">
+<section class="closing has-inquiry" id="contact">
   <div class="closing-media"><img id="closeImg" src="/images/site/69c5162090.jpg" alt="Business jet cabin interior"></div>
   <div class="wrap closing-inner">
-    <div class="eyebrow reveal" data-rev>Start Here</div>
-    <h2 class="reveal" data-rev>Wherever you are in the process, start here.</h2>
-    <p class="reveal" data-rev>Buying, selling, or weighing your options? Tell us what you're working on, and we'll bring the market to the conversation.</p>
-    <div class="cta-row reveal" data-rev><a class="btn btn-gold" href="mailto:sales@verticaljetsales.com">Contact our team</a></div>
+    <div class="closing-copy">
+      <div class="eyebrow reveal" data-rev>Start Here</div>
+      <h2 class="reveal" data-rev>Wherever you are in the process, start here.</h2>
+      <p class="reveal" data-rev>Buying, selling, or weighing your options? Tell us what you're working on, and we'll bring the market to the conversation.</p>
+      <p class="inquiry-email">Prefer to email? <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a></p>
+    </div>
+    <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="inquiry">
+      <input type="hidden" name="source" value="/">
+      <p class="inquiry-hp"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="inquiry-grid">
+        <div class="inquiry-field"><label for="inq-name">Name</label><input id="inq-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="inquiry-field"><label for="inq-email">Email</label><input id="inq-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="inquiry-field"><label for="inq-phone">Phone (optional)</label><input id="inq-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="inquiry-field"><label for="inq-need">What you need</label>
+          <select id="inq-need" name="need" required>
+            <option value="">Select one</option>
+            <option value="Buying">Buying</option>
+            <option value="Selling">Selling</option>
+            <option value="Market report">Market report</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="inquiry-field full"><label for="inq-aircraft">Aircraft or tail number</label><input id="inq-aircraft" name="aircraft" type="text"></div>
+        <div class="inquiry-field full"><label for="inq-message">Message (optional)</label><textarea id="inq-message" name="message" rows="3"></textarea></div>
+      </div>
+      <div class="inquiry-actions"><button class="btn btn-gold" type="submit">Send inquiry</button></div>
+      <p class="inquiry-status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -701,5 +728,6 @@
   gsap.to('#closeImg',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.closing',start:'top bottom',end:'bottom top',scrub:true}});
 })();
 </script>
+<script src="/js/inquiry.js"></script>
 </body>
 </html>

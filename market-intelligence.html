@@ -402,6 +402,7 @@
   header.nav.scrolled .nav-logo img { height: 52px; }
 }
 </style>
+<link rel="stylesheet" href="/css/inquiry.css">
 </head><body>
 
 <header class="nav scrolled" id="nav">
@@ -511,13 +512,38 @@
   </div>
 </section>
 
-<section class="closing" id="contact">
+<section class="closing has-inquiry" id="contact">
   <div class="closing-media"><img id="closeImg" src="/images/site/f05f98d352.jpg" alt="Bombardier Global 6000 in flight"></div>
   <div class="wrap closing-inner">
-    <div class="eyebrow reveal" data-rev>Start Here</div>
-    <h2 class="reveal" data-rev>See where your aircraft stands.</h2>
-    <p class="reveal" data-rev>Tell us the make and model. We'll send a current Market Intelligence Report on your aircraft. No cost, no obligation, no disclosure required to begin.</p>
-    <div class="cta-row reveal" data-rev><a class="btn btn-gold" href="mailto:sales@verticaljetsales.com">Request your report</a></div>
+    <div class="closing-copy">
+      <div class="eyebrow reveal" data-rev>Start Here</div>
+      <h2 class="reveal" data-rev>See where your aircraft stands.</h2>
+      <p class="reveal" data-rev>Tell us the make and model. We'll send a current Market Intelligence Report on your aircraft. No cost, no obligation, no disclosure required to begin.</p>
+      <p class="inquiry-email">Prefer to email? <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a></p>
+    </div>
+    <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="inquiry">
+      <input type="hidden" name="source" value="/market-intelligence.html">
+      <p class="inquiry-hp"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="inquiry-grid">
+        <div class="inquiry-field"><label for="inq-name">Name</label><input id="inq-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="inquiry-field"><label for="inq-email">Email</label><input id="inq-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="inquiry-field"><label for="inq-phone">Phone (optional)</label><input id="inq-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="inquiry-field"><label for="inq-need">What you need</label>
+          <select id="inq-need" name="need" required>
+            <option value="">Select one</option>
+            <option value="Buying">Buying</option>
+            <option value="Selling">Selling</option>
+            <option value="Market report" selected>Market report</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="inquiry-field full"><label for="inq-aircraft">Aircraft or tail number</label><input id="inq-aircraft" name="aircraft" type="text"></div>
+        <div class="inquiry-field full"><label for="inq-message">Message (optional)</label><textarea id="inq-message" name="message" rows="3"></textarea></div>
+      </div>
+      <div class="inquiry-actions"><button class="btn btn-gold" type="submit">Send inquiry</button></div>
+      <p class="inquiry-status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -589,4 +615,5 @@
   m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
   window.addEventListener('resize',function(){ if(window.innerWidth>900) close(); });
 })();</script>
+<script src="/js/inquiry.js"></script>
 </body></html>
