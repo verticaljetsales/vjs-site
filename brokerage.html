@@ -78,7 +78,7 @@
     0%   {transform:scale(1.06) translate3d(2.2%,1.1%,0)}
     100% {transform:scale(1.20) translate3d(-2.6%,-1.6%,0)}
   }
-  /* clouds streaming past — the cue that reads as flight */
+  /* clouds streaming past: the cue that reads as flight */
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
               z-index:1;opacity:0;transition:opacity .7s ease;pointer-events:none}
   .hero-video.on{opacity:1}
@@ -236,7 +236,7 @@
   .m-photo{aspect-ratio:1/1;overflow:hidden;background:var(--night-3)}
   .m-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(100%);transition:filter .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
   .member:hover .m-photo img{filter:grayscale(0%);transform:scale(1.035)}
-  .m-photo img.off-right{object-position:57% top}   /* Eric — head sits right of centre in source */
+  .m-photo img.off-right{object-position:57% top}   /* Eric: head sits right of centre in source */
   .m-body{padding:24px 26px 28px}
   .member .m-name{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--bone);line-height:1.1}
   .member .m-role{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:9px 0 6px}
@@ -368,6 +368,13 @@
 }
 </style>
 <link rel="stylesheet" href="/css/inquiry.css">
+<style>.foot-col .foot-address{display:block;color:var(--bone);opacity:.78;font-size:.95rem;margin-bottom:12px}</style>
+<style>
+@media (max-width:700px){
+ .valuegrid{grid-template-columns:minmax(0,1fr)}
+ .vcell{min-width:0;padding:30px 24px;overflow-wrap:break-word}
+}
+</style>
 </head>
 <body>
 
@@ -445,7 +452,7 @@
       <div class="eyebrow" style="color:var(--gold)">Marketing That Reaches Buyers</div>
       <h2 style="font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.8rem);margin:16px 0 0;line-height:1.1;max-width:16ch">Presentation and representation are the whole game.</h2>
     </div>
-    <div class="body reveal" data-rev>The most detrimental pitfalls in selling an aircraft are poor presentation and poor representation. We fix both: professional media shot in-house, a listing built on clean data, and distribution to thousands of qualified buyers plus the industry insiders and advisors who move deals. Most sales complete within 90 to 180 days, and we work to secure the best price while streamlining every step.</div>
+    <div class="body reveal" data-rev>The most detrimental pitfalls in selling an aircraft are poor presentation and poor representation. We fix both: professional media shot in-house, a listing built on clean data, and distribution to prospective buyers and to the industry insiders and advisors who move deals. We work to secure the best price while streamlining every step.</div>
   </div>
 </section>
 
@@ -457,7 +464,7 @@
       <h2 class="reveal" data-rev style="font-size:clamp(1.8rem,3.6vw,2.9rem)">Questions sellers ask us.</h2>
     </div>
     <div class="faqlist">
-      <div class="faq reveal" data-rev><button class="faq-q">How long does it typically take to sell a private aircraft?<span class="ic">+</span></button><div class="faq-a"><p>It varies with market conditions and demand, but most sales complete within 90 to 180 days. Our brokerage focuses on securing the best price while streamlining the process as much as possible.</p></div></div>
+      <div class="faq reveal" data-rev><button class="faq-q">How long does it typically take to sell a private aircraft?<span class="ic">+</span></button><div class="faq-a"><p>The time it takes to sell an aircraft varies with market conditions and demand. Our brokerage focuses on securing the best price while streamlining the process as much as possible.</p></div></div>
       <div class="faq reveal" data-rev><button class="faq-q">How do you determine the value of my aircraft?<span class="ic">+</span></button><div class="faq-a"><p>We conduct a thorough market analysis (age, maintenance history, upgrades, and current market conditions) and provide a comprehensive valuation so your aircraft is priced competitively and defensibly. We maintain sophisticated, proprietary market intel and are regularly called upon by other advisors for guidance and analytics.</p></div></div>
       <div class="faq reveal" data-rev><button class="faq-q">How do you market an aircraft for sale?<span class="ic">+</span></button><div class="faq-a"><p>We advertise across several platforms to reach thousands of potential buyers, plus industry insiders and other professionals in our network. Presentation and representation are where deals are won or lost, and we invest in both.</p></div></div>
       <div class="faq reveal" data-rev><button class="faq-q">What fees do you charge?<span class="ic">+</span></button><div class="faq-a"><p>We provide transparent, industry-standard commission structures and fee proposals based on each client's needs and expectations.</p></div></div>
@@ -513,17 +520,17 @@
       </div>
       <div class="foot-col">
         <h4>Firm</h4>
-        <a href="index.html#process">Our approach</a>
+        <a href="/brokerage.html#process">Our approach</a>
         <a href="/brokerage.html">Brokerage</a>
-        <a href="index.html#acquire">Acquisition</a>
+        <a href="/acquisition.html">Acquisition</a>
         <a href="index.html#intelligence">Market intelligence</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
         <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a>
         <a href="tel:2108652475">(210) 865-2475</a>
-        <a href="#">P.O. Box 455</a>
-        <a href="#">Boerne, Texas 78006</a>
+        <span class="foot-address">P.O. Box 455</span>
+        <span class="foot-address">Boerne, Texas 78006</span>
       </div>
     </div>
     <div class="foot-bottom">

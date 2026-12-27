@@ -9,9 +9,9 @@ Plain-English guide. No developer required.
 A complete website plus a simple editor so Kalene can add and remove aircraft
 listings herself — no code, no WordPress.
 
-**How it works in one sentence:** the website reads all its listings from one
-file (`data/aircraft.json`), and the editor at `/admin` is just a friendly form
-that writes to that file.
+**How it works in one sentence:** the website reads each listing from its own file in
+`data/aircraft/`, and the editor at `/admin` is just a friendly form
+that writes to those files.
 
 There is **no build step**. Netlify just serves these files. That means almost
 nothing can break.
@@ -26,7 +26,7 @@ nothing can break.
 | `inventory.html` | Aircraft for sale (builds itself from the data file) |
 | `aircraft.html` | The aircraft detail page template — one page serves every listing |
 | `brokerage.html` / `acquisition.html` / `market-intelligence.html` | The other pages |
-| `data/aircraft.json` | **All listing content lives here.** The editor writes to this. |
+| `data/aircraft/` | **All listing content lives here.** The editor writes to these files, and the build generates `data/index.json`. |
 | `admin/` | Kalene's editor (Sveltia CMS) — now also holds the **Content Studio** |
 | `content.html` | **Content Studio dashboard** — the social-content pipeline (see below) |
 | `content/` | Brand voice + content strategy the AI agents read |
@@ -146,7 +146,7 @@ to your actual GitHub username.
 ## If something looks wrong
 
 - **A listing didn't appear:** wait a minute and hard-refresh (Cmd+Shift+R).
-- **Inventory page says "loading":** `data/aircraft.json` probably has a typo.
+- **Inventory page says "loading":** a file in `data/aircraft/` probably has a typo.
   GitHub history can restore the previous version.
 - **Editor won't log in:** check the `repo:` line in `admin/config.yml` matches
   your GitHub username, and that Kalene is a collaborator on the repo.

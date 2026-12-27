@@ -82,7 +82,7 @@
     0%   {transform:scale(1.06) translate3d(2.2%,1.1%,0)}
     100% {transform:scale(1.20) translate3d(-2.6%,-1.6%,0)}
   }
-  /* clouds streaming past — the cue that reads as flight */
+  /* clouds streaming past: the cue that reads as flight */
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
               z-index:1;opacity:0;transition:opacity .7s ease;pointer-events:none}
   .hero-video.on{opacity:1}
@@ -242,7 +242,7 @@
   .m-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(100%);transition:filter .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
   .member:hover .m-photo img{filter:grayscale(0%);transform:scale(1.035)}
   .m-photo.ben-photo img{object-position:center top}
-  .m-photo img.off-right{object-position:57% top}   /* Eric — head sits right of centre in source */
+  .m-photo img.off-right{object-position:57% top}   /* Eric: head sits right of centre in source */
   .m-body{padding:24px 26px 28px}
   .member .m-name{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--bone);line-height:1.1}
   .member .m-role{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:9px 0 6px}
@@ -359,6 +359,52 @@
 }
 </style>
 <link rel="stylesheet" href="/css/inquiry.css">
+<style>.foot-col .foot-address{display:block;color:var(--bone);opacity:.78;font-size:.95rem;margin-bottom:12px}</style>
+<style>
+.home-accreditation{display:flex;align-items:center;justify-content:center;gap:32px;padding-top:26px;padding-bottom:26px;background:#16233E}
+.home-accreditation-wrap{background:#16233E;border-bottom:1px solid var(--line-cool)}
+.home-accreditation img{width:200px;max-width:100%;height:auto;flex:none}
+.home-accreditation p{font-family:"Playfair Display",serif;font-size:1.3rem;line-height:1.3;color:var(--bone);text-align:left}
+.home-inventory{background:var(--night)}
+.home-inventory .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.home-inventory h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-top:14px}
+.home-inventory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.home-ac{display:flex;flex-direction:column;min-width:0;background:var(--night-2);border:1px solid var(--line-cool);border-radius:4px;overflow:hidden;transition:border-color .28s ease,transform .28s ease}
+.home-ac:hover,.home-ac:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
+.home-ac-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--night-3)}
+.home-ac-media img{width:100%;height:100%;object-fit:cover}
+.home-ac-status{position:absolute;top:14px;left:14px;background:rgba(7,15,23,.88);color:var(--bone);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line-gold)}
+.home-ac-body{display:flex;flex-direction:column;flex:1;padding:20px}
+.home-ac-cat{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.home-ac h3{font-size:1.3rem;line-height:1.2;color:var(--bone)}
+.home-ac-id{color:var(--muted);font-size:.82rem;margin-top:8px;margin-bottom:22px}
+.home-ac-specs{margin-top:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0;padding:18px 0;border-top:1px solid var(--line-cool);border-bottom:1px solid var(--line-cool)}
+.home-ac-specs span{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.home-ac-specs b{font-weight:500;font-size:.98rem;color:var(--bone)}
+.home-ac-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;color:var(--bone)}
+.home-ac-foot .view{color:var(--gold-bright);font-weight:600}
+.home-inventory-note{color:var(--muted)}
+@media(max-width:1100px){.home-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .home-inventory-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+ .home-ac{scroll-snap-align:start}
+ .home-accreditation{flex-direction:column;align-items:flex-start;gap:14px;padding-top:24px;padding-bottom:24px}
+ .home-accreditation img{width:132px}
+ .home-accreditation p{text-align:left;font-size:1.12rem}
+ .home-inventory .head{margin-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){.home-ac,.home-ac:hover,.home-ac:focus-visible{transition:none;transform:none}}
+</style>
+<style>
+/* Keep the longer hero headline readable over the desktop video. */
+@media(min-width:901px){
+ .hero-media:after{z-index:2;background:
+   linear-gradient(90deg,rgba(7,15,23,.72) 0%,rgba(7,15,23,.62) 55%,rgba(7,15,23,.18) 100%),
+   linear-gradient(180deg,rgba(7,15,23,.45) 0%,rgba(7,15,23,.20) 35%,rgba(7,15,23,.55) 70%,rgba(7,15,23,.97) 100%);}
+ .hero h1{max-width:100%;font-size:clamp(2.6rem,5.6vw,5rem)}
+ .scrollcue{left:auto;right:max(32px,calc((100vw - var(--maxw))/2 + 32px));transform:none}
+}
+</style>
 </head>
 <body>
 
@@ -391,7 +437,7 @@
   </div>
   <div class="wrap hero-inner">
     <div class="eyebrow reveal" data-rev>Business Jet Brokerage &middot; Acquisition &middot; Consulting</div>
-    <h1 id="heroTitle">Clear guidance through every aircraft decision.</h1>
+    <h1 id="heroTitle">Buy or sell a business aircraft with the market on your side.</h1>
     <p class="sub reveal" data-rev>Whether you're acquiring, selling, or rethinking how you operate, Vertical Jet Sales brings deep market expertise and honest, data-driven counsel to every side of the transaction.</p>
     <div class="cta-row reveal" data-rev>
       <a class="btn btn-gold" href="/inventory.html">Explore inventory</a>
@@ -402,6 +448,14 @@
   <div class="scrollcue"><span>Scroll</span><span class="bar"></span></div>
 </section>
 
+<!-- IADA ACCREDITATION -->
+<section class="home-accreditation-wrap" aria-label="IADA accreditation">
+  <div class="wrap home-accreditation">
+    <img src="/images/site/iada-accredited-dealer.png" alt="IADA Accredited Dealer" width="1138" height="441">
+    <p>An IADA Accredited Dealer for pre-owned business aircraft.</p>
+  </div>
+</section>
+
 <!-- PILLARS -->
 <section class="pillars">
   <div class="wrap"><div class="pillars-grid">
@@ -409,6 +463,23 @@
     <div class="pillar reveal" data-rev><div class="n">Evidence</div><p>Valuations built on real market data, not optimism or a listing pitch.</p></div>
     <div class="pillar reveal" data-rev><div class="n">A Deep Team</div><p>Every client works directly with experienced, career aviation professionals, from first call to close.</p></div>
   </div></div>
+</section>
+
+<!-- CURRENT INVENTORY -->
+<section class="sec-pad home-inventory" id="current-inventory" aria-labelledby="current-inventory-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Current Inventory</div>
+        <h2 id="current-inventory-title">Aircraft currently available.</h2>
+      </div>
+      <a class="btn btn-ghost" href="/inventory.html">View all inventory</a>
+    </div>
+    <div class="home-inventory-grid" id="homeInventoryGrid" aria-live="polite">
+      <p class="home-inventory-note">Loading current inventory.</p>
+    </div>
+    <noscript><p class="home-inventory-note"><a href="/inventory.html">View current aircraft inventory</a></p></noscript>
+  </div>
 </section>
 
 <!-- THESIS -->
@@ -616,8 +687,8 @@
         <h4>Contact</h4>
         <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a>
         <a href="tel:2108652475">(210) 865-2475</a>
-        <a href="#">P.O. Box 455</a>
-        <a href="#">Boerne, Texas 78006</a>
+        <span class="foot-address">P.O. Box 455</span>
+        <span class="foot-address">Boerne, Texas 78006</span>
       </div>
     </div>
     <div class="foot-bottom">
@@ -696,7 +767,7 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // hero load sequence — plain, robust fade (no per-word mask; it ghosted on mobile)
+  // hero load sequence: plain, robust fade (no per-word mask; it ghosted on mobile)
   var title=document.getElementById('heroTitle');
   gsap.from(title,{opacity:0,y:20,duration:.9,ease:'power3.out',delay:.2});
 
@@ -727,6 +798,76 @@
   });
   // closing parallax
   gsap.to('#closeImg',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.closing',start:'top bottom',end:'bottom top',scrub:true}});
+})();
+</script>
+<script>
+(function(){
+  var grid=document.getElementById('homeInventoryGrid');
+  if(!grid)return;
+  function el(tag,cls,text){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(text!==undefined&&text!==null)e.textContent=String(text);
+    return e;
+  }
+  function note(text){
+    grid.replaceChildren(el('p','home-inventory-note',text));
+  }
+  fetch('/data/index.json?v='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){
+      if(!d||!Array.isArray(d.aircraft))throw new Error('Invalid inventory');
+      var list=d.aircraft.filter(function(a){
+        if(!a||!a.id)return false;
+        if(a.status!=='For Sale'&&a.status!=='Under Contract')return false;
+        return true;
+      });
+      if(!list.length){note('No active listings at the moment. Please check back soon.');return;}
+      var frag=document.createDocumentFragment();
+      list.slice(0,4).forEach(function(a){
+        var name=[a.year,a.make_model].filter(Boolean).join(' ');
+        var card=el('a','home-ac');
+        card.href='/aircraft.html?id='+encodeURIComponent(a.id);
+        var media=el('div','home-ac-media');
+        var p=a.photos&&a.photos[0];
+        var src=typeof p==='string'?p:(p&&p.image)||'';
+        if(src){
+          var img=el('img');
+          img.src=encodeURI(src);img.alt=name;img.loading='lazy';
+          img.addEventListener('error',function(){img.remove();});
+          media.appendChild(img);
+        }
+        media.appendChild(el('span','home-ac-status',a.status));
+        card.appendChild(media);
+        var body=el('div','home-ac-body');
+        body.appendChild(el('div','home-ac-cat',a.category||''));
+        body.appendChild(el('h3','',name));
+        var ids=[];
+        if(a.serial)ids.push('SN '+a.serial);
+        if(a.registration)ids.push(a.registration);
+        body.appendChild(el('div','home-ac-id',ids.join(' | ')));
+        var specs=el('div','home-ac-specs');
+        [['Total Time',a.total_time],['Cycles',a.cycles]].forEach(function(pair){
+          if(!pair[1])return;
+          var item=el('div');
+          item.appendChild(el('span','',pair[0]));
+          item.appendChild(el('b','',pair[1]));
+          specs.appendChild(item);
+        });
+        body.appendChild(specs);
+        var foot=el('div','home-ac-foot');
+        foot.appendChild(el('span','',a.price||'Price on request'));
+        foot.appendChild(el('span','view','View details'));
+        body.appendChild(foot);
+        card.appendChild(body);
+        frag.appendChild(card);
+      });
+      grid.replaceChildren(frag);
+      if(window.ScrollTrigger)window.ScrollTrigger.refresh();
+    })
+    .catch(function(){
+      note('Open the inventory page to see current aircraft listings.');
+    });
 })();
 </script>
 <script src="/js/inquiry.js"></script>
