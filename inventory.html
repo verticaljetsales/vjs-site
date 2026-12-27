@@ -399,7 +399,7 @@
       <a class="link" href="/market-intelligence.html">Market Intelligence</a>
       <a class="link" href="/find-your-aircraft/">Find Your Aircraft</a>
       <a class="link" href="/#firm">The Firm</a>
-      <a class="btn btn-gold" href="mailto:sales@verticaljetsales.com">Contact</a>
+      <a class="btn btn-gold" href="/#contact">Contact</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -516,7 +516,7 @@ function render(d){
         <div class="ac-foot"><span class="ac-price">${a.price||'Price on request'}</span>
           <span class="ac-actions">
             <a class="ac-cta ghost" href="/aircraft.html?id=${encodeURIComponent(a.id)}">Details</a>
-            <a class="ac-cta" href="mailto:sales@verticaljetsales.com?subject=Inquiry: ${encodeURIComponent(name)}">Inquire</a>
+            <a class="ac-cta" href="/aircraft.html?id=${encodeURIComponent(a.id)}#inquire">Inquire</a>
           </span></div>
       </div></div>`;
   }

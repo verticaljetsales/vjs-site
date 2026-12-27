@@ -367,6 +367,7 @@
   header.nav.scrolled .nav-logo img { height: 52px; }
 }
 </style>
+<link rel="stylesheet" href="/css/inquiry.css">
 </head><body>
 
 <header class="nav" id="nav">
@@ -392,7 +393,7 @@
     <h1 id="heroTitle">The right aircraft, sourced quietly.</h1>
     <p class="sub reveal" data-rev>Buyers come to Vertical Jet Sales for the aircraft that never reaches the open market. We work the off-market channels, vet the logbooks, and represent one side of the table: yours.</p>
     <div class="cta-row reveal" data-rev>
-      <a class="btn btn-gold" href="mailto:sales@verticaljetsales.com?subject=Aircraft%20Acquisition%20Inquiry">Tell us what you're looking for</a>
+      <a class="btn btn-gold" href="#contact">Tell us what you're looking for</a>
       <a class="btn btn-ghost" href="#process">How we source</a>
     </div>
   </div>
@@ -428,7 +429,7 @@
     <div class="eyebrow reveal" data-rev>Backed by Market Intelligence</div>
     <h2 class="reveal" data-rev>You'll know the market before you make an offer.</h2>
     <p class="reveal" data-rev>Every acquisition is grounded in the same proprietary market data we bring to our listings (comparable inventory, pricing movement, and absorption), so your offer is built on evidence, not the seller's asking price.</p>
-    <div class="cta-row reveal" data-rev style="margin-top:30px"><a class="btn btn-gold" href="mailto:sales@verticaljetsales.com?subject=Aircraft%20Acquisition%20Inquiry">Start a search</a></div>
+    <div class="cta-row reveal" data-rev style="margin-top:30px"><a class="btn btn-gold" href="#contact">Start a search</a></div>
   </div>
 </section>
 
@@ -448,13 +449,38 @@
   </div>
 </section>
 
-<section class="closing" id="contact">
+<section class="closing has-inquiry" id="contact">
   <div class="closing-media"><img id="closeImg" src="/images/site/f309e81293.jpg" alt="Business jet cabin interior"></div>
   <div class="wrap closing-inner">
-    <div class="eyebrow reveal" data-rev>Start Here</div>
-    <h2 class="reveal" data-rev>Tell us what you're looking for.</h2>
-    <p class="reveal" data-rev>Give us your mission and your budget. We'll come back with the aircraft worth considering, including the ones you won't find advertised anywhere.</p>
-    <div class="cta-row reveal" data-rev><a class="btn btn-gold" href="mailto:sales@verticaljetsales.com?subject=Aircraft%20Acquisition%20Inquiry">Start a search</a></div>
+    <div class="closing-copy">
+      <div class="eyebrow reveal" data-rev>Start Here</div>
+      <h2 class="reveal" data-rev>Tell us what you're looking for.</h2>
+      <p class="reveal" data-rev>Give us your mission and your budget. We'll come back with the aircraft worth considering, including the ones you won't find advertised anywhere.</p>
+      <p class="inquiry-email">Prefer to email? <a href="mailto:sales@verticaljetsales.com">sales@verticaljetsales.com</a></p>
+    </div>
+    <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="inquiry">
+      <input type="hidden" name="source" value="/acquisition.html">
+      <p class="inquiry-hp"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="inquiry-grid">
+        <div class="inquiry-field"><label for="inq-name">Name</label><input id="inq-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="inquiry-field"><label for="inq-email">Email</label><input id="inq-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="inquiry-field"><label for="inq-phone">Phone (optional)</label><input id="inq-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="inquiry-field"><label for="inq-need">What you need</label>
+          <select id="inq-need" name="need" required>
+            <option value="">Select one</option>
+            <option value="Buying" selected>Buying</option>
+            <option value="Selling">Selling</option>
+            <option value="Market report">Market report</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="inquiry-field full"><label for="inq-aircraft">Aircraft or tail number</label><input id="inq-aircraft" name="aircraft" type="text"></div>
+        <div class="inquiry-field full"><label for="inq-message">Message (optional)</label><textarea id="inq-message" name="message" rows="3"></textarea></div>
+      </div>
+      <div class="inquiry-actions"><button class="btn btn-gold" type="submit">Send inquiry</button></div>
+      <p class="inquiry-status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -533,4 +559,5 @@
   m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
   window.addEventListener('resize',function(){ if(window.innerWidth>900) close(); });
 })();</script>
+<script src="/js/inquiry.js"></script>
 </body></html>
