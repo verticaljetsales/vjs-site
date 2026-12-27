@@ -295,7 +295,7 @@
   .panel{background:linear-gradient(160deg,#0e1e2c,#0a141e);border:1px solid var(--line-gold);border-radius:8px;padding:30px 32px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
   .panel .p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .panel .p-top .pt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .panel .p-top .pv{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:4px 9px;border-radius:2px}
+  .panel .p-top .pv{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:4px 9px;border-radius:2px;white-space:nowrap}
   .panel h4{font-family:"Playfair Display",serif;font-weight:400;font-size:1.35rem;color:var(--bone);margin-bottom:18px}
   .chart{width:100%;height:150px;display:block;margin-bottom:8px}
   .chart .grid line{stroke:var(--line-cool);stroke-width:1}
@@ -303,11 +303,14 @@
   .chart .line{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .chart .dot{fill:var(--gold-bright)}
   .p-rows{margin-top:14px}
-  .p-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line-cool)}
+  .p-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px 0;border-top:1px solid var(--line-cool)}
   .p-row .k{color:var(--muted);font-size:.86rem;letter-spacing:.02em}
-  .p-row .v{font-family:"Playfair Display",serif;color:var(--bone);font-size:1.12rem}
+  .p-row .v{font-family:"Playfair Display",serif;color:var(--bone);font-size:1.12rem;text-align:left}
   .p-row .v .up{color:#6FBF9A;font-size:.8rem;margin-left:6px}
   .p-row .v .dn{color:#C98B6B;font-size:.8rem;margin-left:6px}
+  .panel .p-source,.report-lg .r-source{margin-top:16px;font-size:.78rem;letter-spacing:.02em}
+  .panel .p-source{color:var(--muted)}
+  .report-lg .r-source{color:#7A8794}
 
   .report-lg{background:#fff;border:1px solid var(--paper-2);border-radius:6px;padding:40px;box-shadow:0 40px 80px -44px rgba(11,21,32,.35)}
   .report-lg .rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--paper-2);padding-bottom:20px;margin-bottom:22px}
@@ -315,8 +318,8 @@
   .report-lg .rh .rsub{color:#7A8794;font-size:.85rem;margin-top:4px}
   .report-lg .rh .rtag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#9A7C3A;border:1px solid #d8c9a6;padding:5px 10px;border-radius:2px;white-space:nowrap}
   .metric{margin-bottom:22px}
-  .metric .ml{display:flex;justify-content:space-between;font-size:.92rem;color:var(--ink-soft);margin-bottom:8px}
-  .metric .ml b{font-family:"Playfair Display",serif;color:var(--ink);font-weight:500;font-size:1.05rem}
+  .metric .ml{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:.92rem;color:var(--ink-soft);margin-bottom:8px}
+  .metric .ml b{font-family:"Playfair Display",serif;color:var(--ink);font-weight:500;font-size:1.05rem;text-align:left}
   .metric .track{height:7px;background:#eef1f3;border-radius:4px;overflow:hidden}
   .metric .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#d8b877);width:0;border-radius:4px;transition:width 1.3s cubic-bezier(.6,0,.2,1)}
   .mint2{background:var(--paper);color:var(--ink)}
@@ -348,6 +351,8 @@
   @media(max-width:900px){
     .mihero-grid,.mint2-grid,.levels{grid-template-columns:1fr;gap:34px}
     .cov-grid{grid-template-columns:1fr 1fr}
+    .report-lg{padding:28px 22px}
+    .report-lg .rh{gap:12px}
   }
 </style>
 
@@ -433,20 +438,14 @@
       </div>
     </div>
     <div class="panel reveal" data-rev>
-      <div class="p-top"><span class="pt">Market Intelligence Report</span><span class="pv">Illustrative</span></div>
-      <h4>Super-Mid Market &middot; Trailing 12 Months</h4>
-      <svg class="chart" id="miChart" viewBox="0 0 400 150" preserveAspectRatio="none">
-        <defs><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C6A15B"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></linearGradient></defs>
-        <g class="grid"><line x1="0" y1="37" x2="400" y2="37"/><line x1="0" y1="75" x2="400" y2="75"/><line x1="0" y1="113" x2="400" y2="113"/></g>
-        <path class="area" id="miArea" d="M0,95 L40,88 L80,92 L120,78 L160,82 L200,66 L240,70 L280,54 L320,60 L360,44 L400,50 L400,150 L0,150 Z"/>
-        <path class="line" id="miLine" d="M0,95 L40,88 L80,92 L120,78 L160,82 L200,66 L240,70 L280,54 L320,60 L360,44 L400,50"/>
-        <circle class="dot" id="miDot" cx="400" cy="50" r="4"/>
-      </svg>
+      <div class="p-top"><span class="pt">Market Intelligence Report</span><span class="pv">Q3 2026</span></div>
+      <h4>Pre-owned Market Snapshot</h4>
       <div class="p-rows">
-        <div class="p-row"><span class="k">Active listings</span><span class="v">41</span></div>
-        <div class="p-row"><span class="k">Avg. days on market</span><span class="v">214 <span class="dn">&darr; 8%</span></span></div>
-        <div class="p-row"><span class="k">Asking price, 12&nbsp;mo.</span><span class="v">&minus;6.3% <span class="dn">softening</span></span></div>
+        <div class="p-row"><span class="k">IADA dealer closed deals, Q3</span><span class="v">409 (up 11% year over year)</span></div>
+        <div class="p-row"><span class="k">Days to sell, IADA dealers</span><span class="v">152 (industry average 204, last 6 months)</span></div>
+        <div class="p-row"><span class="k">Market conditions</span><span class="v">3.62 of 5 (up from 3.45 in Q2)</span></div>
       </div>
+      <p class="p-source">Source: IADA Q3 2026 Market Report</p>
     </div>
   </div>
 </section>
@@ -464,17 +463,17 @@
       <div class="eyebrow">What's Inside</div>
       <h2>A clear read, in plain numbers.</h2>
       <p>The Market Intelligence Report distills the market down to the handful of figures that actually matter for your aircraft: how many comparable jets are for sale, how long they're taking to sell, where pricing is heading, and how quickly the market is absorbing inventory. No jargon, no sales gloss. Just your position, measured.</p>
-      <a class="btn btn-gold" href="#contact" style="margin-top:30px;color:#fff;background:var(--ink)">Request the current report</a>
+      <a class="btn btn-gold" href="#contact" style="margin-top:30px;color:#fff;background:var(--ink)">Request your report</a>
     </div>
     <div class="report-lg reveal" data-rev>
       <div class="rh">
-        <div><div class="rt">Citation XLS+ &middot; Market Read</div><div class="rsub">Illustrative sample. Your report reflects live market data</div></div>
-        <div class="rtag">Q2 Sample</div>
+        <div><div class="rt">Pre-owned Market Outlook</div><div class="rsub">Industry view. Your report is specific to your aircraft model.</div></div>
+        <div class="rtag">Q3 2026</div>
       </div>
-      <div class="metric"><div class="ml"><span>Comparable inventory for sale</span><b>9 aircraft</b></div><div class="track"><i data-bar="46"></i></div></div>
-      <div class="metric"><div class="ml"><span>Average days on market</span><b>187 days</b></div><div class="track"><i data-bar="62"></i></div></div>
-      <div class="metric"><div class="ml"><span>12-month pricing trend</span><b>&minus;4.8%</b></div><div class="track"><i data-bar="34"></i></div></div>
-      <div class="metric" style="margin-bottom:0"><div class="ml"><span>Market absorption</span><b>Balanced</b></div><div class="track"><i data-bar="55"></i></div></div>
+      <div class="metric"><div class="ml"><span>IADA dealer closed deals, first nine months</span><b>1,155 (up 17.5% year over year)</b></div></div>
+      <div class="metric"><div class="ml"><span>Buyer and seller balance</span><b>2.65 of 5 (1 favors sellers, 5 favors buyers)</b></div></div>
+      <div class="metric" style="margin-bottom:0"><div class="ml"><span>Large jet price outlook</span><b>About 60% of IADA members expect prices to rise over the next six months</b></div></div>
+      <p class="r-source">Source: IADA Q3 2026 Market Report</p>
     </div>
   </div>
 </section>
