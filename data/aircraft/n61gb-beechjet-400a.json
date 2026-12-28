@@ -7,8 +7,8 @@
   "registration": "N61GB",
   "serial": "RK-341",
   "category": "Light Jet",
-  "total_time": "7,068.4 hrs",
-  "cycles": "5,627",
+  "total_time": "7,096.0 hrs",
+  "cycles": "5,644",
   "passengers": "7",
   "engines": "JT15D-5R",
   "price": "$995,000",
@@ -29,11 +29,11 @@
       "rows": [
         {
           "label": "Total Time",
-          "value": "7,068.4 hrs"
+          "value": "7,096.0 hrs"
         },
         {
           "label": "Total Cycles",
-          "value": "5,627"
+          "value": "5,644"
         }
       ]
     },
@@ -42,27 +42,27 @@
       "rows": [
         {
           "label": "Engine 1 · SN PCE-JA0457 - TTSN",
-          "value": "6,874.3"
+          "value": "6,901.9"
         },
         {
           "label": "Engine 2 · SN PCE-JA0460 - TTSN",
-          "value": "6,842.3"
+          "value": "6,869.9"
         },
         {
           "label": "Engine 1 · Cycles Since New",
-          "value": "5,464"
+          "value": "5,481"
         },
         {
           "label": "Engine 2 · Cycles Since New",
-          "value": "5,322"
+          "value": "5,339"
         },
         {
           "label": "Engine 1 · TSOH (5,400 TBO)",
-          "value": "3,344.3"
+          "value": "3,371.9"
         },
         {
           "label": "Engine 2 · TSOH (5,400 TBO)",
-          "value": "4,095.4"
+          "value": "4,123.0"
         }
       ]
     }
